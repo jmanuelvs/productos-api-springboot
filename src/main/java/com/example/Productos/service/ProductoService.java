@@ -2,13 +2,14 @@ package com.example.Productos.service;
 
 import java.util.List;
 
-import com.example.Productos.model.Producto;
+import com.example.Productos.dto.ProductoRequestDTO;
+import com.example.Productos.dto.ProductoResponseDTO;
 
 public interface ProductoService {
 
-	Producto crear(Producto producto);
-	List<Producto> obtenerTodos();
-	Producto obtenerPorId(Long id);
-	Producto actualizar(Long id, Producto producto);
+	ProductoResponseDTO crear(ProductoRequestDTO dto);
+	List<ProductoResponseDTO> obtenerTodos();
+	ProductoResponseDTO obtenerPorId(Long id);
+	ProductoResponseDTO actualizar(Long id, ProductoRequestDTO dto);
 	void eliminar(Long id);
 }

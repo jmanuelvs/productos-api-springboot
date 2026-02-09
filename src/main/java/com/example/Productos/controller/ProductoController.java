@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.Productos.model.Producto;
+import com.example.Productos.dto.ProductoRequestDTO;
+import com.example.Productos.dto.ProductoResponseDTO;
 import com.example.Productos.service.ProductoService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/productos")
@@ -25,47 +28,34 @@ public class ProductoController {
 	
 	//Crear producto
 	@PostMapping
-	public ResponseEntity<Producto> crear(@RequestBody Producto producto){
-		Producto nuevo = productoService.crear(producto);
+	public ResponseEntity<ProductoResponseDTO> crear(@Valid @RequestBody ProductoRequestDTO dto){
+		ProductoResponseDTO nuevo = productoService.crear(dto);
 		return new ResponseEntity<>(nuevo, HttpStatus.CREATED);
 	}
 	
 	//Obtener Todos
 	@GetMapping
-	public ResponseEntity<List<Producto>> obtenerTodos(){
+	public ResponseEntity<List<ProductoResponseDTO>> obtenerTodos(){
 		return ResponseEntity.ok(productoService.obtenerTodos());
 	}
 	
 	//Obtener por id
 	@GetMapping("/{id}")
-	public ResponseEntity<?> obtenerPorId(@PathVariable Long id){
-		try {
-			Producto producto = productoService.obtenerPorId(id);
-			return ResponseEntity.ok(producto);
-		} catch (RuntimeException e) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-		}
+	public ResponseEntity<ProductoResponseDTO> obtenerPorId(@PathVariable Long id){
+		return ResponseEntity.ok(productoService.obtenerPorId(id));
 	}
 	
 	//Actualizar
-	public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Producto producto){
-		try {
-			Producto actuallizado = productoService.actualizar(id, producto);
-			return ResponseEntity.ok(actuallizado);
-		} catch (RuntimeException e) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-		}
+	public ResponseEntity<ProductoResponseDTO> actualizar(@PathVariable Long id, @RequestBody ProductoRequestDTO dto){
+		return ResponseEntity.ok(productoService.actualizar(id, dto));
 	}
 	
 	//Eliminar
 	@DeleteMapping("/{id}")
-	public ResponseEntity<String> eliminar(@PathVariable Long id){
-        try {
-    		productoService.eliminar(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(e.getMessage());
-        }  
+	public ResponseEntity<Void> eliminar(@PathVariable Long id){
+       
+		productoService.eliminar(id);
+        return ResponseEntity.noContent().build();
+    
 	}
 }
