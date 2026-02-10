@@ -32,3 +32,10 @@ build/
 ### VS Code ###
 .vscode/
 /bin/
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+bin/
+
