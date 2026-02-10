@@ -8,7 +8,7 @@ import com.example.Productos.model.Producto;
 
 public interface ProductoRepository extends JpaRepository<Producto,Long>{
 
-	List<Producto> findbyNombreContaingIgnoreCase(String nombre);
-	List<Producto> findbyPrecioBetween(Double min, Double max);
-	List<Producto> findbyCantidadGreaterThan(Integer cantidad);
+	List<Producto> findByNombreContainingIgnoreCase(String nombre);
+	List<Producto> findByPrecioBetween(Double min, Double max);
+	List<Producto> findByCantidadGreaterThan(Integer cantidad);
 }
