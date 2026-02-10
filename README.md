@@ -7,7 +7,7 @@ Incluye arquitectura en capas, DTOs, validación de datos y manejo global de err
 
 ## 🚀 Tecnologías usadas
 
-- Java 17+ (o la versión que uses)
+- Java 21+ (o la versión que uses)
 - Spring Boot
 - Spring Web (REST)
 - Spring Data JPA
@@ -34,6 +34,7 @@ Incluye arquitectura en capas, DTOs, validación de datos y manejo global de err
 
 ## 🏗️ Arquitectura del proyecto (en capas)
 
+```
 com.tuproyecto.productos
 │
 ├── controller
@@ -43,6 +44,7 @@ com.tuproyecto.productos
 ├── model
 ├── dto
 └── exception
+```
 
 ---
 
@@ -73,17 +75,20 @@ http://localhost:8080/api/productos
   "precio": 15000,
   "cantidad": 10
 }
+```
 
 ---
 
 Validaciones incluidas
-    Nombre obligatorio (mínimo 3 caracteres)
-    Descripción obligatoria
-    Precio obligatorio y positivo
-    Cantidad obligatoria y no negativa
+  - Nombre obligatorio (mínimo 3 caracteres)
+  - Descripción obligatoria
+  - Precio obligatorio y positivo
+  - Cantidad obligatoria y no negativa
+
+ 
 Si algún campo falla, la API responde:
-    400 Bad Request
-    JSON con errores por campo
+  - 400 Bad Request
+  - JSON con errores por campo
 
 ---
 
@@ -91,26 +96,35 @@ Si algún campo falla, la API responde:
 MySQL:
 
 Crear base de datos:
+```
     CREATE DATABASE productosdb;
+```
 Configurar:
+```
     spring.datasource.url=jdbc:mysql://localhost:3306/productosdb?useSSL=false&serverTimezone=UTC
     spring.datasource.username=root
     spring.datasource.password=TU_PASSWORD
+```
 
 ---
 
 ▶️ Cómo ejecutar el proyecto
 
 1. Clonar el repositorio
-git clone https://github.com/TU_USUARIO/TU_REPO.git
+```
+git clone https://github.com/jmanuelvs/productos-api-springboot.git
 cd TU_REPO
-
+```
 2. Ejecutar con Maven
+```
 mvn spring-boot:run
+```
 
 ---
 
 📌 Autor
 Proyecto desarrollado por Juan Manuel Vazquez Santiago
+
 📍 México 🇲🇽
+
 💻 Backend Java / Spring Boot
